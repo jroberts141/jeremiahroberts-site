@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Jeremiah Roberts</title>
-<meta name="claude:search" content="Personal website of Jeremiah Roberts, a maker of iPhone apps, woodworking projects, and a ministry called War on Comfort. Visitors scroll through a warm workshop where a wooden shelf assembles itself, a porthole opens to an ocean game, a needle pulls red thread, project photos swing on a pegboard, and a blueprint of his career slides by. A portfolio, bio, and landing page.">
+<meta name="claude:search" content="Personal website of Jeremiah Roberts, a maker of iPhone apps, woodworking projects, and a ministry called War on Comfort. Visitors scroll through a warm workshop where a wooden shelf assembles itself, a porthole opens to an ocean game with screenshots, a needle pulls red thread, project photos swing on a pegboard, and a blueprint of his career slides by. A portfolio, bio, and landing page.">
 <meta name="description" content="Jeremiah Roberts makes iPhone apps, a few things out of wood, and a case for doing hard things. See Silent Fathoms, Next Thing, and War on Comfort.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2b1910">
@@ -134,6 +134,19 @@ nav{display:flex;gap:26px}
 </div></section>
 
 <style>
+#game{background:linear-gradient(#04205a,#020c26);padding-block:clamp(56px,7vw,100px) clamp(90px,12vw,170px);overflow:clip}
+#dive{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,30px)}
+#dive img{width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 2px #ffffff26}
+@media(max-width:820px){#game{padding-block:40px 72px}#dive{display:flex;width:auto;margin:0;padding:4px 20px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px}#dive img{flex:none;width:min(72vw,300px);scroll-snap-align:start}}
+</style>
+<section id="game" aria-label="Silent Fathoms screenshots"><div id="dive" class="wrap" tabindex="0" role="group" aria-label="Screenshots, from the surface to 1,000 meters">
+<img src="images/game-reef.jpg" alt="Silent Fathoms screenshot. Bring the silent ocean back to life: tap to seed life and watch your reef grow." width="454" height="984">
+<img src="images/game-ecosystems.jpg" alt="Silent Fathoms screenshot. Dive through 15 ecosystems, from sunlit reefs to The Open Blue." width="454" height="984">
+<img src="images/game-species.jpg" alt="Silent Fathoms screenshot. Discover 135 species, level them up, and collect them all in your Codex." width="454" height="984">
+<img src="images/game-subs.jpg" alt="Silent Fathoms screenshot. Send research subs to explore and bring back fossils to level up your species." width="454" height="984">
+</div></section>
+
+<style>
 #next{background:#f7f3ea;padding-block:clamp(80px,11vw,150px) 0;overflow:clip}
 #next .two{align-items:end}#next .stack{padding-bottom:clamp(40px,10vw,150px)}
 #desk{perspective:1100px;position:relative}
@@ -180,7 +193,7 @@ nav{display:flex;gap:26px}
 <div><svg data-n="2" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"></svg><h3>The Narrow Road</h3><p>A six-week Bible study with video, with editions for men, couples, teens, and families.</p></div>
 <div><svg data-n="3" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true"></svg><h3>Cord</h3><p>A framework that helps churches build groups of people who do hard things together.</p></div>
 </div>
-<div class="row"><a class="btn" href="https://waroncomfort.org">Go to War on Comfort</a><span>It’s launching soon, and you can sign up for updates there.</span></div>
+<div class="row"><a class="btn" href="https://waroncomfort.org/#signup">Get launch updates</a><span>It’s launching soon, and you’ll be the first to know.</span></div>
 </div></section>
 
 <style>
@@ -213,7 +226,7 @@ nav{display:flex;gap:26px}
 </section>
 
 <style>
-#career{height:420vh;color:#eaf3ff}
+#career{height:310vh;color:#eaf3ff}
 #career .stage{background:linear-gradient(#ffffff1c 1px,transparent 1px) 0 0/100% 120px,linear-gradient(90deg,#ffffff1c 1px,transparent 1px) 0 0/120px 100%,linear-gradient(#ffffff0e 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,#ffffff0e 1px,transparent 1px) 0 0/24px 100%,var(--blue)}
 #track{display:flex;height:100%;width:max-content;align-items:center;padding:68px 0 0;position:relative}
 #track>div{width:min(440px,84vw);padding:0 34px 0 20px;flex:none}
@@ -292,6 +305,10 @@ const port=p=>{const st=$('#apps .stage').getBoundingClientRect(),im=$('#poster'
  $('#sea').style.pointerEvents=t>.5?'':'none';
  for(const b of bubs)b.style.transform=`translateY(${-((p*1.7*b.dataset.v+ +b.dataset.v)%1)*(H+120)}px)`};
 
+/* Screenshots rise into place, each one resting deeper than the last */
+const shots=$$('#dive img');
+const dive=p=>{const wide=innerWidth>820;shots.forEach((e,i)=>{const t=ease(seg(p,.05+i*.06,.45+i*.06));e.style.transform=wide?`translateY(${i*22+(1-t)*(120+i*50)}px) rotate(${(1-t)*(i%2?5:-5)}deg)`:''})};
+
 /* Next Thing demo */
 const TASKS=['Finish quarterly report','Call the dentist','Cut the shelf brackets','Reply to Sam','Plan Friday’s meeting','Take out the recycling'];
 let list=[...TASKS],doneN=0;
@@ -343,7 +360,7 @@ const tape=p=>{$('#tape i').style.transform=`translateX(${-97+97*p}%)`};
 /* Scroll engine: each scene eases toward its scroll position */
 const pin=e=>()=>{const r=e.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
 const pass=e=>()=>{const r=e.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height))};
-const S=[[pin($('#hero')),hero],[pass($('#about')),frame],[pin($('#apps')),port],[pass($('#next')),phone],[pin($('#sewpin')),sew],[pass($('#steps')),cord],[pass($('#shop')),swing],[pin($('#career')),career],[pass($('#templates')),brk],[()=>clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)),tape]].map(([get,run])=>({get,run,v:null}));
+const S=[[pin($('#hero')),hero],[pass($('#about')),frame],[pin($('#apps')),port],[pass($('#game')),dive],[pass($('#next')),phone],[pin($('#sewpin')),sew],[pass($('#steps')),cord],[pass($('#shop')),swing],[pin($('#career')),career],[pass($('#templates')),brk],[()=>clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)),tape]].map(([get,run])=>({get,run,v:null}));
 let live=false,force=true;
 const tick=()=>{let more=false;for(const s of S){const g=still&&s.run!==tape?1:s.get();const n=s.v===null||still?g:Math.abs(g-s.v)<.0006?g:s.v+(g-s.v)*.16;if(n!==s.v||force){s.v=n;s.run(n)}if(n!==g)more=true}force=false;live=more;if(more)requestAnimationFrame(tick)};
 const wake=()=>{if(!live){live=true;requestAnimationFrame(tick)}};
